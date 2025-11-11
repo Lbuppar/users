@@ -5,6 +5,7 @@ import cors from "cors";
 import mongoose from "mongoose";
 import { errorHandler, notFound } from "./middlewares/errorHandlers.js";
 import connectDB from "./config/db.js";
+import userRoutes from "./routes/usersRoutes.js";
 
 // Load environment variables
 dotenv.config({ quiet: true });
@@ -24,9 +25,7 @@ app.use(cors());
 app.use(morgan("tiny"));
 
 // Routes
-app.get("/", (req, res) => {
-  res.status(200).json({ message: "App running on root directory" });
-});
+app.use("/api/v1", userRoutes);
 
 // Error handling
 app.use(notFound);
