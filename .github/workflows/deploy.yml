@@ -102,6 +102,8 @@ jobs:
 
       - name: Upload Backend
         run: |
+
+
           rsync -avz --delete --exclude="node_modules" --exclude=".env" ./backend/ root@147.93.20.180:/var/www/users/backend/
 
       - name: Restart Server Services
